@@ -1,0 +1,13 @@
+{
+  "name": "licencia-check",
+  "version": "0.1.0",
+  "description": "Avisa de los proyectos de una carpeta que no tienen licencia o README, o cuya licencia no coincide con package.json. Sin dependencias.",
+  "type": "module",
+  "bin": { "licencia-check": "bin/licencia-check.js" },
+  "files": ["bin", "src"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=18" },
+  "repository": { "type": "git", "url": "git+https://github.com/M4k0y/licencia-check.git" },
+  "license": "MIT",
+  "keywords": ["license", "licencia", "readme", "cli", "ci", "español"]
+}
