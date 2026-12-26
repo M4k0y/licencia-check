@@ -1,47 +1,42 @@
 # licencia-check
 
-Revisa tus proyectos y avisa de los que no tienen licencia, no tienen README o declaran en `package.json` una licencia distinta de la del archivo. Sin dependencias, Node 18 o superior.
+Warns you about projects with no license, no README, or a `package.json` license that does not match the license file. No dependencies. Node 18 or later.
 
-En la carpeta donde guardas tus proyectos (o dentro de uno):
+*The command output is in Spanish.*
+
+## Use it
+
+Inside a project, or in the folder that holds your projects:
 
 ```bash
 npx github:M4k0y/licencia-check
 ```
 
-Ejemplo de salida:
-
 ```
 ✓ enlaces-rotos  MIT
 ✗ mi-web  —
     sin licencia
-✗ otra-cosa  MIT
-    sin README
 
-2 de 3 proyectos con problemas.
+1 de 2 proyectos con problemas.
 ```
 
-Otra carpeta: añade su ruta. Para usarlo en un script, `--json`.
+Add a path to check another folder. `--json` prints the result for scripts.
 
-## Qué revisa
+## What it checks
 
-- **Licencia:** busca `LICENSE`, `LICENCE`, `COPYING` (con `.md`, `.txt` o sufijos como `LICENSE-MIT`) y reconoce por su texto MIT, ISC, Apache-2.0, GPL-2.0/3.0, LGPL, AGPL-3.0, BSD-2/3, MPL-2.0, Unlicense, BlueOak-1.0.0, Artistic-2.0 y CC0-1.0.
-- **package.json:** compara su campo `license` (también las formas antiguas `{type}` y `licenses`) con el archivo. Entiende `(MIT OR Apache-2.0)`, `GPL-3.0-or-later`, `UNLICENSED` y `SEE LICENSE IN archivo`.
-- **README:** que exista en la raíz y no esté casi vacío.
+- A `LICENSE`, `LICENCE` or `COPYING` file, recognising by its text MIT, ISC, Apache-2.0, GPL, LGPL, AGPL, BSD, MPL-2.0, Unlicense, BlueOak, Artistic-2.0 and CC0.
+- That the `license` field in `package.json` matches it (including `(MIT OR Apache-2.0)` and `UNLICENSED`).
+- That there is a README and it is not almost empty.
 
-Cuenta como proyecto una carpeta con `.git` o `package.json`. Si la carpeta indicada no lo es, revisa sus subcarpetas (un nivel).
+## Limits
 
-Códigos de salida: `0` todo en orden, `1` algún proyecto con problemas (sirve para CI), `2` error de uso. Los avisos (`!`) no cambian el código de salida.
+- It is not legal advice: it matches key phrases, it does not validate the license.
+- It only reads your disk, one folder level deep. It does not query GitHub or use the network.
 
-## Límites
+Exit code: 0 all good, 1 problems found, 2 usage error. Tests: `npm test`.
 
-- No es asesoría legal: reconoce textos comunes por frases clave, no valida que la licencia esté completa ni que sea la adecuada.
-- Una licencia que no reconoce sale como aviso, no como error.
-- No mira más de un nivel por debajo ni dentro de `node_modules` o carpetas ocultas.
-- No consulta GitHub: revisa lo que hay en tu disco, no lo publicado.
-- No lee archivos de más de 1 MB.
+## About
 
-## Privacidad
+I built it with help from Claude. More of my work: **[m4k0y.github.io](https://m4k0y.github.io)**
 
-Solo lee archivos de tu disco y no usa la red (`npx` sí la usa para descargar la herramienta). No guarda ni envía nada.
-
-Tests: `npm test`. Licencia: MIT.
+MIT license.
