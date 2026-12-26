@@ -1,5 +1,7 @@
 # licencia-check
 
+[![Tests](https://github.com/M4k0y/licencia-check/actions/workflows/tests.yml/badge.svg)](https://github.com/M4k0y/licencia-check/actions/workflows/tests.yml)
+
 Warns you about projects with no license, no README, or a `package.json` license that does not match the license file. No dependencies. Node 18 or later.
 
 *The command output is in Spanish.*
